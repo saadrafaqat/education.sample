@@ -1,0 +1,559 @@
+<!-- nustology/course-detail.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUST NET Complete Course - NUSTOLOGY</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --blue: #2563EB; --blue-dark: #1D4ED8; --blue-light: #3B82F6;
+            --cyan: #06B6D4; --green: #10B981; --yellow: #F59E0B; --purple: #8B5CF6; --red: #EF4444;
+            --dark: #0D0F1A; --dark-2: #141624; --dark-3: #1C1F33; --dark-4: #242840;
+            --text: #E8EAFF; --text-muted: #7B82A8; --text-dim: #4B5280;
+            --border: rgba(255,255,255,0.06);
+            --grad-main: linear-gradient(135deg, #2563EB, #06B6D4);
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--dark); color: var(--text); overflow-x: hidden; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--dark); }
+        ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 3px; }
+
+        nav { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 12px 0; background: rgba(13,15,26,0.97); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(37,99,235,0.1); }
+        .nav-wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; justify-content: space-between; align-items: center; }
+        .logo-wrap { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-mark { width: 42px; height: 42px; border-radius: 12px; background: var(--grad-main); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: white; font-family: 'Space Grotesk', sans-serif; }
+        .logo-name { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: white; }
+        .logo-name span { background: var(--grad-main); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .logo-tagline { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; display: block; }
+        .nav-links { display: flex; list-style: none; gap: 8px; }
+        .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 8px; transition: all 0.3s; }
+        .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+        .nav-cta { display: flex; gap: 10px; }
+        .btn-ghost-nav { padding: 9px 20px; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: var(--text); font-size: 14px; font-weight: 600; text-decoration: none; transition: 0.3s; }
+        .btn-nav-primary { padding: 9px 22px; background: var(--grad-main); border-radius: 10px; color: white; font-size: 14px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; }
+        .mobile-toggle { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+        .mobile-toggle span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; }
+
+        .section-wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+
+        /* Breadcrumb */
+        .bc-bar { padding: 90px 0 0; }
+        .breadcrumb { font-size: 13px; color: var(--text-dim); padding: 15px 0; }
+        .breadcrumb a { color: var(--blue-light); text-decoration: none; }
+
+        /* ===== COURSE HERO ===== */
+        .course-hero { background: var(--dark-2); padding: 30px 0 0; border-bottom: 1px solid var(--border); }
+        .course-hero-grid { display: grid; grid-template-columns: 1fr 380px; gap: 60px; align-items: start; }
+
+        /* Left */
+        .ch-left { padding: 30px 0 50px; }
+        .ch-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 8px; background: rgba(37,99,235,0.12); border: 1px solid rgba(37,99,235,0.2); font-size: 12px; font-weight: 700; color: var(--blue-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+        .ch-title { font-size: 38px; font-weight: 900; line-height: 1.15; margin-bottom: 14px; letter-spacing: -1px; }
+        .ch-subtitle { font-size: 16px; color: var(--text-muted); margin-bottom: 22px; line-height: 1.6; }
+        .ch-meta-row { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+        .ch-rating { display: flex; align-items: center; gap: 6px; }
+        .ch-rating .stars { color: var(--yellow); font-size: 16px; }
+        .ch-rating .num { font-weight: 800; font-size: 16px; }
+        .ch-rating .count { color: var(--text-muted); font-size: 14px; }
+        .ch-stat { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--text-muted); font-weight: 500; }
+        .ch-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+        .ch-tag { padding: 5px 12px; border-radius: 8px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); font-size: 12px; font-weight: 600; color: var(--text-muted); }
+        .ch-instructor { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
+        .ch-instructor img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(37,99,235,0.3); }
+        .ch-instructor .inst-name { font-size: 15px; font-weight: 700; }
+        .ch-instructor .inst-title { font-size: 12px; color: var(--text-muted); }
+
+        /* Sidebar Enrollment Card */
+        .enroll-card-wrap { position: sticky; top: 90px; padding-bottom: 30px; }
+        .enroll-card { background: var(--dark-3); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+        .enroll-preview { height: 180px; overflow: hidden; position: relative; }
+        .enroll-preview img { width: 100%; height: 100%; object-fit: cover; }
+        .enroll-preview-overlay { position: absolute; inset: 0; background: rgba(13,15,26,0.5); display: flex; align-items: center; justify-content: center; }
+        .play-btn { width: 60px; height: 60px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; font-size: 22px; cursor: pointer; transition: transform 0.3s; }
+        .play-btn:hover { transform: scale(1.1); }
+        .enroll-body { padding: 28px; }
+        .enroll-price-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+        .enroll-price { font-size: 38px; font-weight: 900; background: var(--grad-main); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .enroll-old { font-size: 18px; color: var(--text-dim); text-decoration: line-through; }
+        .enroll-discount { padding: 4px 10px; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.2); border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--green); }
+        .enroll-timer { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--red); font-weight: 600; margin-bottom: 20px; }
+
+        .btn-enroll-now { width: 100%; padding: 18px; background: var(--grad-main); border: none; border-radius: 14px; color: white; font-size: 17px; font-weight: 800; cursor: pointer; transition: all 0.3s; margin-bottom: 12px; }
+        .btn-enroll-now:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(37,99,235,0.4); }
+        .btn-try-free { width: 100%; padding: 16px; background: transparent; border: 1px solid var(--border); border-radius: 14px; color: var(--text); font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.3s; margin-bottom: 20px; }
+        .btn-try-free:hover { border-color: rgba(37,99,235,0.4); background: rgba(37,99,235,0.05); }
+
+        .enroll-perks { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+        .perk-row { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-muted); }
+        .perk-row .perk-icon { font-size: 16px; width: 24px; }
+        .enroll-guarantee { text-align: center; font-size: 12px; color: var(--text-dim); padding-top: 16px; border-top: 1px solid var(--border); }
+
+        /* ===== COURSE CONTENT TABS ===== */
+        .course-content { padding: 60px 0 100px; }
+        .content-layout { display: grid; grid-template-columns: 1fr 380px; gap: 60px; align-items: start; }
+
+        /* Tabs */
+        .tabs-nav { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 35px; }
+        .tab-btn { padding: 14px 24px; background: none; border: none; color: var(--text-muted); font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.3s; border-bottom: 2px solid transparent; font-family: 'Plus Jakarta Sans', sans-serif; }
+        .tab-btn.active { color: var(--blue-light); border-bottom-color: var(--blue); }
+        .tab-btn:hover { color: var(--text); }
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; }
+
+        /* Overview */
+        .overview-section h3 { font-size: 22px; font-weight: 700; margin-bottom: 16px; }
+        .overview-section p { font-size: 15px; color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; }
+        .what-learn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 30px; }
+        .wl-item { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; }
+        .wl-icon { color: var(--green); font-size: 16px; margin-top: 1px; flex-shrink: 0; }
+
+        /* Curriculum */
+        .curriculum-section {}
+        .curriculum-header { display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 14px; color: var(--text-muted); }
+        .curriculum-header strong { color: var(--text); }
+        .module { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 12px; }
+        .module-header { padding: 18px 20px; background: var(--dark-2); display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: 0.3s; }
+        .module-header:hover { background: var(--dark-3); }
+        .module-header .mod-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+        .mod-num { width: 28px; height: 28px; border-radius: 8px; background: rgba(37,99,235,0.12); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--blue-light); }
+        .module-header .mod-meta { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 12px; }
+        .mod-toggle { font-size: 18px; color: var(--text-muted); transition: transform 0.3s; }
+        .module.open .mod-toggle { transform: rotate(180deg); }
+        .module-body { display: none; border-top: 1px solid var(--border); }
+        .module.open .module-body { display: block; }
+        .lesson-item { display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,0.03); transition: 0.2s; }
+        .lesson-item:last-child { border-bottom: none; }
+        .lesson-item:hover { background: rgba(255,255,255,0.02); }
+        .lesson-icon { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+        .li-video { background: rgba(37,99,235,0.1); }
+        .li-quiz { background: rgba(16,185,129,0.1); }
+        .li-pdf { background: rgba(245,158,11,0.1); }
+        .lesson-text { flex: 1; }
+        .lesson-title { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+        .lesson-meta { font-size: 12px; color: var(--text-muted); }
+        .lesson-free { padding: 4px 10px; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.2); border-radius: 6px; font-size: 11px; font-weight: 700; color: var(--green); }
+
+        /* Reviews tab */
+        .reviews-summary { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; padding: 30px; background: var(--dark-2); border-radius: 16px; margin-bottom: 25px; }
+        .rating-big { text-align: center; }
+        .rating-big .big-num { font-size: 64px; font-weight: 900; background: var(--grad-main); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; }
+        .rating-big .big-stars { color: var(--yellow); font-size: 22px; margin-top: 6px; }
+        .rating-big .big-count { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+        .rating-bars { display: flex; flex-direction: column; gap: 8px; }
+        .rb-row { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+        .rb-stars { color: var(--yellow); width: 60px; text-align: right; }
+        .rb-bar { flex: 1; height: 8px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden; }
+        .rb-fill { height: 100%; background: var(--grad-main); border-radius: 4px; }
+        .rb-pct { color: var(--text-muted); width: 35px; }
+
+        .review-item { background: var(--dark-2); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 14px; }
+        .ri-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+        .ri-author { display: flex; align-items: center; gap: 12px; }
+        .ri-avatar { width: 42px; height: 42px; border-radius: 50%; overflow: hidden; border: 2px solid rgba(37,99,235,0.2); }
+        .ri-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .ri-name { font-size: 15px; font-weight: 700; }
+        .ri-date { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+        .ri-stars { color: var(--yellow); font-size: 14px; }
+        .ri-text { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+        .ri-badge { padding: 4px 10px; background: rgba(37,99,235,0.1); border: 1px solid rgba(37,99,235,0.15); border-radius: 8px; font-size: 11px; font-weight: 700; color: var(--blue-light); margin-top: 10px; display: inline-block; }
+
+        /* Sidebar sticky */
+        .content-sidebar { position: sticky; top: 90px; }
+        .instructor-card { background: var(--dark-2); border: 1px solid var(--border); border-radius: 20px; padding: 28px; margin-bottom: 20px; }
+        .instructor-card h4 { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 16px; }
+        .inst-profile { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+        .inst-img { width: 60px; height: 60px; border-radius: 50%; overflow: hidden; border: 2px solid rgba(37,99,235,0.3); }
+        .inst-img img { width: 100%; height: 100%; object-fit: cover; }
+        .inst-name { font-size: 18px; font-weight: 700; }
+        .inst-role { font-size: 13px; color: var(--text-muted); }
+        .inst-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .ist { background: var(--dark-3); border-radius: 12px; padding: 14px; text-align: center; }
+        .ist .ist-val { font-size: 22px; font-weight: 800; background: var(--grad-main); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .ist .ist-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+        .related-card { background: var(--dark-2); border: 1px solid var(--border); border-radius: 20px; padding: 20px; }
+        .related-card h4 { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 16px; }
+        .rel-course { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--text); transition: 0.3s; }
+        .rel-course:last-child { border-bottom: none; }
+        .rel-course:hover { opacity: 0.8; }
+        .rel-thumb { width: 65px; height: 52px; border-radius: 10px; overflow: hidden; flex-shrink: 0; }
+        .rel-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .rel-info .rel-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; line-height: 1.3; }
+        .rel-info .rel-price { font-size: 14px; font-weight: 800; background: var(--grad-main); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        footer { background: var(--dark-2); border-top: 1px solid var(--border); padding: 40px 0; text-align: center; }
+        footer p { color: var(--text-dim); font-size: 13px; }
+
+        @media (max-width: 1100px) {
+            .course-hero-grid, .content-layout { grid-template-columns: 1fr; }
+            .enroll-card-wrap { position: static; }
+            .content-sidebar { position: static; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; } .mobile-toggle { display: flex; } .nav-cta { display: none; }
+            .ch-title { font-size: 26px; }
+            .what-learn-grid { grid-template-columns: 1fr; }
+            .reviews-summary { grid-template-columns: 1fr; }
+            .tabs-nav { overflow-x: auto; }
+            .tab-btn { white-space: nowrap; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-wrap">
+        <a href="index.html" class="logo-wrap">
+            <div class="logo-mark">N</div>
+            <div>
+                <div class="logo-name">NUSTO<span>LOGY</span></div>
+                <span class="logo-tagline">Entry Test Prep</span>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="#">Practice Tests</a></li>
+            <li><a href="#">Study Material</a></li>
+        </ul>
+        <div class="nav-cta">
+            <a href="#" class="btn-ghost-nav">Login</a>
+            <a href="#" class="btn-nav-primary">Start Free →</a>
+        </div>
+        <div class="mobile-toggle"><span></span><span></span><span></span></div>
+    </div>
+</nav>
+
+<div class="bc-bar">
+    <div class="section-wrap">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <a href="courses.html">Courses</a> / NUST NET Complete Course</div>
+    </div>
+</div>
+
+<!-- Course Hero -->
+<section class="course-hero">
+    <div class="section-wrap">
+        <div class="course-hero-grid">
+            <div class="ch-left">
+                <div class="ch-chip">🎯 NUST NET-3</div>
+                <h1 class="ch-title">NUST NET Complete<br>Crash Course 2025</h1>
+                <p class="ch-subtitle">The most comprehensive NUST preparation on the internet. Built on 10 years of real past papers with AI-powered personalization.</p>
+                <div class="ch-meta-row">
+                    <div class="ch-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="num">4.9</span>
+                        <span class="count">(2,840 ratings)</span>
+                    </div>
+                    <div class="ch-stat">👨‍🎓 12,400+ enrolled</div>
+                    <div class="ch-stat">🕐 Last updated: Jan 2025</div>
+                </div>
+                <div class="ch-tags">
+                    <span class="ch-tag">📹 120 Video Lectures</span>
+                    <span class="ch-tag">📝 5000+ MCQs</span>
+                    <span class="ch-tag">⏱ 3 Months Access</span>
+                    <span class="ch-tag">📱 Mobile App</span>
+                    <span class="ch-tag">📄 PDF Notes</span>
+                    <span class="ch-tag">🏆 Certificate</span>
+                </div>
+                <div class="ch-instructor">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face" alt="Instructor">
+                    <div>
+                        <div class="inst-name">Dr. Aamir Siddiqui</div>
+                        <div class="inst-title">PhD Physics · Ex-NUST Faculty · 15 Years Teaching</div>
+                    </div>
+                </div>
+            </div>
+            <div class="enroll-card-wrap">
+                <div class="enroll-card">
+                    <div class="enroll-preview">
+                        <img src="https://images.unsplash.com/photo-1596496050827-8299e0220de1?w=500&h=220&fit=crop" alt="Preview">
+                        <div class="enroll-preview-overlay">
+                            <div class="play-btn">▶</div>
+                        </div>
+                    </div>
+                    <div class="enroll-body">
+                        <div class="enroll-price-row">
+                            <span class="enroll-price">PKR 4,999</span>
+                            <span class="enroll-old">PKR 9,999</span>
+                            <span class="enroll-discount">50% OFF</span>
+                        </div>
+                        <div class="enroll-timer">⏰ Offer ends in 2 days — 14:23:07</div>
+                        <button class="btn-enroll-now" onclick="alert('🎉 Redirecting to enrollment! Welcome to NUSTOLOGY.')">🚀 Enroll Now</button>
+                        <button class="btn-try-free" onclick="alert('Starting 7-day free trial...')">▶ Start Free 7-Day Trial</button>
+                        <div class="enroll-perks">
+                            <div class="perk-row"><span class="perk-icon">📹</span>120 HD video lectures (downloadable)</div>
+                            <div class="perk-row"><span class="perk-icon">📝</span>5,000+ MCQs with full solutions</div>
+                            <div class="perk-row"><span class="perk-icon">🎯</span>10 full-length mock tests</div>
+                            <div class="perk-row"><span class="perk-icon">📱</span>iOS & Android app access</div>
+                            <div class="perk-row"><span class="perk-icon">💬</span>Doubt support within 4 hours</div>
+                            <div class="perk-row"><span class="perk-icon">♾️</span>3 months access (renewable)</div>
+                            <div class="perk-row"><span class="perk-icon">🏆</span>Completion certificate</div>
+                        </div>
+                        <div class="enroll-guarantee">🛡️ 30-day money-back guarantee — no questions asked</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Course Content -->
+<section class="course-content">
+    <div class="section-wrap">
+        <div class="content-layout">
+            <div class="content-main">
+                <div class="tabs-nav">
+                    <button class="tab-btn active" onclick="switchTab('overview', this)">Overview</button>
+                    <button class="tab-btn" onclick="switchTab('curriculum', this)">Curriculum</button>
+                    <button class="tab-btn" onclick="switchTab('reviews', this)">Reviews (2,840)</button>
+                </div>
+
+                <!-- Overview -->
+                <div class="tab-pane active" id="tab-overview">
+                    <div class="overview-section">
+                        <h3>What You'll Learn</h3>
+                        <div class="what-learn-grid">
+                            <div class="wl-item"><span class="wl-icon">✓</span>Complete Physics from mechanics to modern physics</div>
+                            <div class="wl-item"><span class="wl-icon">✓</span>Advanced Calculus, Algebra & Trigonometry</div>
+                            <div class="wl-item"><span class="wl-icon">✓</span>English grammar, vocabulary & comprehension</div>
+                            <div class="wl-item"><span class="wl-icon">✓</span>Chemistry fundamentals & organic chemistry</div>
+                            <div class="wl-item"><span class="wl-icon">✓</span>Intelligence & IQ section mastery</div>
+                            <div class="wl-item"><span class="wl-icon">✓</span>Time management & exam strategy</div>
+                            <div class="wl-item"><span class="wl-icon">✓</span>10 full-length NET-3 mock tests</div>
+                            <div class="wl-item"><span class="wl-icon">✓</span>Analysis of 10 years of real past papers</div>
+                        </div>
+
+                        <h3>Course Description</h3>
+                        <p>Welcome to NUSTOLOGY's flagship NUST NET Crash Course — the most complete, data-driven preparation program for NET-3 available in Pakistan. This course has helped over 12,000 students crack NUST and secure admission to their desired programs.</p>
+                        <p>Unlike generic prep courses, we built this program by analyzing 10 years of actual NUST entry test papers. Every lecture, every MCQ, and every mock test is aligned to exactly what appears on the real exam. Our AI-powered practice engine identifies your weak topics and feeds you targeted questions until you master them.</p>
+                        <p>The course covers all 5 sections of NET-3: Physics, Mathematics, English, Chemistry and Intelligence. Each section is taught from the ground up by subject specialists, with special attention to commonly tested concepts and frequently repeated question patterns.</p>
+                    </div>
+                </div>
+
+                <!-- Curriculum -->
+                <div class="tab-pane" id="tab-curriculum">
+                    <div class="curriculum-section">
+                        <div class="curriculum-header">
+                            <span><strong>8 modules</strong> · <strong>120 lectures</strong> · <strong>36 hours</strong> total</span>
+                            <span>5,000+ practice MCQs included</span>
+                        </div>
+
+                        <div class="module open">
+                            <div class="module-header" onclick="toggleModule(this)">
+                                <div class="mod-title"><span class="mod-num">1</span> Physics — Mechanics & Waves</div>
+                                <div class="mod-meta"><span>18 lectures · 6h</span><span class="mod-toggle">▼</span></div>
+                            </div>
+                            <div class="module-body">
+                                <div class="lesson-item">
+                                    <div class="lesson-icon li-video">▶</div>
+                                    <div class="lesson-text"><div class="lesson-title">Introduction & NET-3 Pattern Analysis</div><div class="lesson-meta">Video · 22 min</div></div>
+                                    <span class="lesson-free">Free</span>
+                                </div>
+                                <div class="lesson-item">
+                                    <div class="lesson-icon li-video">▶</div>
+                                    <div class="lesson-text"><div class="lesson-title">Kinematics — Motion in 1D and 2D</div><div class="lesson-meta">Video · 35 min</div></div>
+                                    <span class="lesson-free">Free</span>
+                                </div>
+                                <div class="lesson-item">
+                                    <div class="lesson-icon li-quiz">📝</div>
+                                    <div class="lesson-text"><div class="lesson-title">Kinematics MCQ Practice</div><div class="lesson-meta">Quiz · 40 questions</div></div>
+                                </div>
+                                <div class="lesson-item">
+                                    <div class="lesson-icon li-video">▶</div>
+                                    <div class="lesson-text"><div class="lesson-title">Newton's Laws of Motion</div><div class="lesson-meta">Video · 42 min</div></div>
+                                </div>
+                                <div class="lesson-item">
+                                    <div class="lesson-icon li-video">▶</div>
+                                    <div class="lesson-text"><div class="lesson-title">Work, Energy & Power</div><div class="lesson-meta">Video · 38 min</div></div>
+                                </div>
+                                <div class="lesson-item">
+                                    <div class="lesson-icon li-pdf">📄</div>
+                                    <div class="lesson-text"><div class="lesson-title">Mechanics Formula Sheet</div><div class="lesson-meta">PDF Download</div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="module">
+                            <div class="module-header" onclick="toggleModule(this)">
+                                <div class="mod-title"><span class="mod-num">2</span> Physics — Electromagnetism & Modern Physics</div>
+                                <div class="mod-meta"><span>16 lectures · 5h</span><span class="mod-toggle">▼</span></div>
+                            </div>
+                            <div class="module-body">
+                                <div class="lesson-item"><div class="lesson-icon li-video">▶</div><div class="lesson-text"><div class="lesson-title">Electric Fields & Coulomb's Law</div><div class="lesson-meta">Video · 40 min</div></div></div>
+                                <div class="lesson-item"><div class="lesson-icon li-video">▶</div><div class="lesson-text"><div class="lesson-title">Magnetic Fields & Electromagnetic Induction</div><div class="lesson-meta">Video · 45 min</div></div></div>
+                                <div class="lesson-item"><div class="lesson-icon li-quiz">📝</div><div class="lesson-text"><div class="lesson-title">Electromagnetism Practice Set</div><div class="lesson-meta">Quiz · 50 questions</div></div></div>
+                            </div>
+                        </div>
+
+                        <div class="module">
+                            <div class="module-header" onclick="toggleModule(this)">
+                                <div class="mod-title"><span class="mod-num">3</span> Mathematics — Calculus & Algebra</div>
+                                <div class="mod-meta"><span>22 lectures · 8h</span><span class="mod-toggle">▼</span></div>
+                            </div>
+                            <div class="module-body">
+                                <div class="lesson-item"><div class="lesson-icon li-video">▶</div><div class="lesson-text"><div class="lesson-title">Limits & Continuity</div><div class="lesson-meta">Video · 38 min</div></div></div>
+                                <div class="lesson-item"><div class="lesson-icon li-video">▶</div><div class="lesson-text"><div class="lesson-title">Differentiation Rules & Applications</div><div class="lesson-meta">Video · 52 min</div></div></div>
+                                <div class="lesson-item"><div class="lesson-icon li-video">▶</div><div class="lesson-text"><div class="lesson-title">Integration Techniques</div><div class="lesson-meta">Video · 48 min</div></div></div>
+                            </div>
+                        </div>
+
+                        <div class="module">
+                            <div class="module-header" onclick="toggleModule(this)">
+                                <div class="mod-title"><span class="mod-num">4</span> English — Grammar & Comprehension</div>
+                                <div class="mod-meta"><span>14 lectures · 4h</span><span class="mod-toggle">▼</span></div>
+                            </div>
+                            <div class="module-body">
+                                <div class="lesson-item"><div class="lesson-icon li-video">▶</div><div class="lesson-text"><div class="lesson-title">Sentence Correction & Error Types</div><div class="lesson-meta">Video · 30 min</div></div></div>
+                                <div class="lesson-item"><div class="lesson-icon li-video">▶</div><div class="lesson-text"><div class="lesson-title">Reading Comprehension Strategy</div><div class="lesson-meta">Video · 28 min</div></div></div>
+                            </div>
+                        </div>
+
+                        <div class="module">
+                            <div class="module-header" onclick="toggleModule(this)">
+                                <div class="mod-title"><span class="mod-num">5</span> 10 Full-Length Mock Tests</div>
+                                <div class="mod-meta"><span>10 tests · 25h</span><span class="mod-toggle">▼</span></div>
+                            </div>
+                            <div class="module-body">
+                                <div class="lesson-item"><div class="lesson-icon li-quiz">📝</div><div class="lesson-text"><div class="lesson-title">Mock Test 1 — NET-3 Pattern (200 MCQs)</div><div class="lesson-meta">Timed Test · 150 min</div></div><span class="lesson-free">Free</span></div>
+                                <div class="lesson-item"><div class="lesson-icon li-quiz">📝</div><div class="lesson-text"><div class="lesson-title">Mock Test 2 — Difficulty: Medium</div><div class="lesson-meta">Timed Test · 150 min</div></div></div>
+                                <div class="lesson-item"><div class="lesson-icon li-quiz">📝</div><div class="lesson-text"><div class="lesson-title">Mock Test 3 — Difficulty: Hard</div><div class="lesson-meta">Timed Test · 150 min</div></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reviews -->
+                <div class="tab-pane" id="tab-reviews">
+                    <div class="reviews-summary">
+                        <div class="rating-big">
+                            <div class="big-num">4.9</div>
+                            <div class="big-stars">★★★★★</div>
+                            <div class="big-count">2,840 ratings</div>
+                        </div>
+                        <div class="rating-bars">
+                            <div class="rb-row"><span class="rb-stars">★★★★★</span><div class="rb-bar"><div class="rb-fill" style="width:78%;"></div></div><span class="rb-pct">78%</span></div>
+                            <div class="rb-row"><span class="rb-stars">★★★★☆</span><div class="rb-bar"><div class="rb-fill" style="width:16%;"></div></div><span class="rb-pct">16%</span></div>
+                            <div class="rb-row"><span class="rb-stars">★★★☆☆</span><div class="rb-bar"><div class="rb-fill" style="width:4%;"></div></div><span class="rb-pct">4%</span></div>
+                            <div class="rb-row"><span class="rb-stars">★★☆☆☆</span><div class="rb-bar"><div class="rb-fill" style="width:1%;"></div></div><span class="rb-pct">1%</span></div>
+                            <div class="rb-row"><span class="rb-stars">★☆☆☆☆</span><div class="rb-bar"><div class="rb-fill" style="width:1%;"></div></div><span class="rb-pct">1%</span></div>
+                        </div>
+                    </div>
+
+                    <div class="review-item">
+                        <div class="ri-top">
+                            <div class="ri-author">
+                                <div class="ri-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face" alt=""></div>
+                                <div><div class="ri-name">Ali Hassan</div><div class="ri-date">January 2025</div></div>
+                            </div>
+                            <div class="ri-stars">★★★★★</div>
+                        </div>
+                        <p class="ri-text">I scored 174/200 in NET-3 after following this course for 3 months. The mock tests were identical to the actual exam format. Dr. Aamir explains Physics concepts better than any tutor I've ever had. The AI practice feature is a game changer — it kept pushing me on my weak topics until I mastered them.</p>
+                        <span class="ri-badge">✓ Got into NUST CS — Islamabad</span>
+                    </div>
+
+                    <div class="review-item">
+                        <div class="ri-top">
+                            <div class="ri-author">
+                                <div class="ri-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face" alt=""></div>
+                                <div><div class="ri-name">Fatima Malik</div><div class="ri-date">December 2024</div></div>
+                            </div>
+                            <div class="ri-stars">★★★★★</div>
+                        </div>
+                        <p class="ri-text">Absolutely worth every rupee. I was struggling with Calculus and this course fixed all my weak points in 2 weeks. The PDF notes are concise and perfect for last-minute revision. Doubt support team replied within 2 hours every time. Best platform in Pakistan!</p>
+                        <span class="ri-badge">✓ Got into NUST EE — Islamabad</span>
+                    </div>
+
+                    <div class="review-item">
+                        <div class="ri-top">
+                            <div class="ri-author">
+                                <div class="ri-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt=""></div>
+                                <div><div class="ri-name">Usman Shah</div><div class="ri-date">November 2024</div></div>
+                            </div>
+                            <div class="ri-stars">★★★★★</div>
+                        </div>
+                        <p class="ri-text">Did all 10 mock tests and my actual score was within 8 marks of my average mock score. That's how accurate this course is. The past paper analysis section alone is worth the full price. Highly recommend to anyone serious about cracking NUST.</p>
+                        <span class="ri-badge">✓ Got into NUST ME — Rawalpindi</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="content-sidebar">
+                <div class="instructor-card">
+                    <h4>Your Instructor</h4>
+                    <div class="inst-profile">
+                        <div class="inst-img"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" alt="Instructor"></div>
+                        <div>
+                            <div class="inst-name">Dr. Aamir Siddiqui</div>
+                            <div class="inst-role">PhD Physics · Ex-NUST Faculty</div>
+                        </div>
+                    </div>
+                    <div class="inst-stats">
+                        <div class="ist"><div class="ist-val">12K+</div><div class="ist-label">Students Taught</div></div>
+                        <div class="ist"><div class="ist-val">4.9★</div><div class="ist-label">Average Rating</div></div>
+                        <div class="ist"><div class="ist-val">15</div><div class="ist-label">Years Teaching</div></div>
+                        <div class="ist"><div class="ist-val">8</div><div class="ist-label">Courses</div></div>
+                    </div>
+                </div>
+
+                <div class="related-card">
+                    <h4>Related Courses</h4>
+                    <a href="course-detail.html" class="rel-course">
+                        <div class="rel-thumb"><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b6f4f?w=100&h=80&fit=crop" alt=""></div>
+                        <div class="rel-info"><div class="rel-title">FAST-NU Entry Test Prep 2025</div><div class="rel-price">PKR 3,999</div></div>
+                    </a>
+                    <a href="course-detail.html" class="rel-course">
+                        <div class="rel-thumb"><img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?w=100&h=80&fit=crop" alt=""></div>
+                        <div class="rel-info"><div class="rel-title">GIKI Entry Test Master Class</div><div class="rel-price">PKR 3,499</div></div>
+                    </a>
+                    <a href="course-detail.html" class="rel-course">
+                        <div class="rel-thumb"><img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?w=100&h=80&fit=crop" alt=""></div>
+                        <div class="rel-info"><div class="rel-title">Ultimate University Bundle</div><div class="rel-price">PKR 9,999</div></div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="section-wrap"><p>© 2025 NUSTOLOGY. Pakistan's #1 Entry Test Prep Platform.</p></div>
+</footer>
+
+<script>
+    function switchTab(tab, btn) {
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('tab-' + tab).classList.add('active');
+        btn.classList.add('active');
+    }
+    function toggleModule(header) {
+        const module = header.parentElement;
+        module.classList.toggle('open');
+    }
+
+    // Countdown Timer
+    function updateTimer() {
+        const timerEl = document.querySelector('.enroll-timer');
+        if (!timerEl) return;
+        let [h, m, s] = timerEl.textContent.match(/(\d+):(\d+):(\d+)/).slice(1).map(Number);
+        s--;
+        if (s < 0) { s = 59; m--; }
+        if (m < 0) { m = 59; h--; }
+        if (h < 0) { h = 0; m = 0; s = 0; }
+        timerEl.textContent = `⏰ Offer ends in 2 days — ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }
+    setInterval(updateTimer, 1000);
+
+    // Navbar scroll
+    window.addEventListener('scroll', () => {
+        document.querySelector('nav').classList.toggle('scrolled', window.scrollY > 60);
+    });
+</script>
+</body>
+</html>
