@@ -1,0 +1,1282 @@
+<!-- nustology/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUSTOLOGY - Crack Your Entry Test</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --blue: #2563EB;
+            --blue-dark: #1D4ED8;
+            --blue-light: #3B82F6;
+            --cyan: #06B6D4;
+            --green: #10B981;
+            --yellow: #F59E0B;
+            --purple: #8B5CF6;
+            --red: #EF4444;
+            --dark: #0D0F1A;
+            --dark-2: #141624;
+            --dark-3: #1C1F33;
+            --dark-4: #242840;
+            --text: #E8EAFF;
+            --text-muted: #7B82A8;
+            --text-dim: #4B5280;
+            --border: rgba(255,255,255,0.06);
+            --grad-main: linear-gradient(135deg, #2563EB, #06B6D4);
+            --grad-warm: linear-gradient(135deg, #8B5CF6, #2563EB);
+            --grad-success: linear-gradient(135deg, #10B981, #06B6D4);
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--dark); }
+        ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 3px; }
+
+        /* =========================================
+           NAVBAR
+        ========================================= */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            padding: 16px 0; transition: all 0.4s;
+            background: rgba(13,15,26,0.6);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+        nav.scrolled {
+            background: rgba(13,15,26,0.97);
+            border-bottom-color: rgba(37,99,235,0.15);
+            padding: 12px 0;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+        }
+        .nav-wrap {
+            max-width: 1280px; margin: 0 auto; padding: 0 32px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        /* Logo */
+        .logo-wrap { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-mark {
+            width: 42px; height: 42px; border-radius: 12px;
+            background: var(--grad-main);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 18px; color: white;
+            font-family: 'Space Grotesk', sans-serif;
+            box-shadow: 0 4px 20px rgba(37,99,235,0.4);
+        }
+        .logo-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px; font-weight: 700; color: white;
+        }
+        .logo-name span {
+            background: var(--grad-main);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .logo-tagline {
+            font-size: 10px; color: var(--text-muted); font-weight: 500;
+            text-transform: uppercase; letter-spacing: 1.5px;
+            display: block; margin-top: -2px;
+        }
+
+        /* Nav Links */
+        .nav-links { display: flex; list-style: none; gap: 8px; align-items: center; }
+        .nav-links a {
+            text-decoration: none; color: var(--text-muted);
+            font-size: 14px; font-weight: 500;
+            padding: 8px 16px; border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--text); background: rgba(255,255,255,0.05); }
+        .nav-links a.active { color: var(--blue-light); }
+
+        .nav-cta {
+            display: flex; gap: 10px; align-items: center;
+        }
+        .btn-ghost-nav {
+            padding: 9px 20px; border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px; color: var(--text); font-size: 14px;
+            font-weight: 600; text-decoration: none; transition: all 0.3s;
+            background: transparent;
+        }
+        .btn-ghost-nav:hover { border-color: var(--blue); color: var(--blue-light); }
+        .btn-nav-primary {
+            padding: 9px 22px; background: var(--grad-main);
+            border-radius: 10px; color: white; font-size: 14px;
+            font-weight: 700; text-decoration: none; transition: all 0.3s;
+            border: none; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(37,99,235,0.3);
+        }
+        .btn-nav-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 25px rgba(37,99,235,0.4);
+        }
+
+        .mobile-toggle {
+            display: none; cursor: pointer;
+            flex-direction: column; gap: 5px;
+        }
+        .mobile-toggle span {
+            width: 24px; height: 2px;
+            background: var(--text); border-radius: 2px; transition: 0.3s;
+        }
+
+        /* =========================================
+           HERO
+        ========================================= */
+        .hero {
+            min-height: 100vh; padding-top: 100px;
+            display: flex; align-items: center;
+            position: relative; overflow: hidden;
+        }
+
+        /* Background layers */
+        .hero-bg-grid {
+            position: absolute; inset: 0; z-index: 0;
+            background-image:
+                linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        .hero-glow-1 {
+            position: absolute; top: -200px; right: -200px;
+            width: 700px; height: 700px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(37,99,235,0.15), transparent 60%);
+            z-index: 0;
+        }
+        .hero-glow-2 {
+            position: absolute; bottom: -200px; left: -100px;
+            width: 600px; height: 600px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(6,182,212,0.1), transparent 60%);
+            z-index: 0;
+        }
+        .hero-glow-3 {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px; height: 400px; border-radius: 50%;
+            background: radial-gradient(ellipse, rgba(139,92,246,0.06), transparent 60%);
+            z-index: 0;
+        }
+
+        .hero-content {
+            max-width: 1280px; margin: 0 auto; padding: 60px 32px;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 80px; align-items: center;
+            position: relative; z-index: 2;
+        }
+
+        /* Hero Left */
+        .hero-left {}
+        .hero-announce {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 8px 16px 8px 8px;
+            background: rgba(37,99,235,0.08);
+            border: 1px solid rgba(37,99,235,0.2);
+            border-radius: 50px; margin-bottom: 28px;
+        }
+        .announce-badge {
+            padding: 4px 12px; background: var(--grad-main);
+            border-radius: 50px; font-size: 11px;
+            font-weight: 700; color: white; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .announce-text { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+
+        .hero-h1 {
+            font-size: 64px; font-weight: 900; line-height: 1.05;
+            letter-spacing: -2px; margin-bottom: 20px;
+        }
+        .hero-h1 .line-plain { color: white; display: block; }
+        .hero-h1 .line-grad {
+            background: var(--grad-main);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            display: block;
+        }
+        .hero-h1 .line-stroke {
+            -webkit-text-stroke: 2px rgba(255,255,255,0.15);
+            color: transparent; display: block;
+        }
+
+        .hero-desc {
+            font-size: 17px; color: var(--text-muted);
+            line-height: 1.75; margin-bottom: 36px;
+            max-width: 500px; font-weight: 400;
+        }
+
+        .hero-btns { display: flex; gap: 14px; align-items: center; margin-bottom: 48px; }
+        .btn-hero-primary {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 16px 36px; background: var(--grad-main);
+            border-radius: 14px; color: white; font-size: 16px;
+            font-weight: 700; text-decoration: none; transition: all 0.3s;
+            border: none; cursor: pointer;
+            box-shadow: 0 8px 30px rgba(37,99,235,0.35);
+        }
+        .btn-hero-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(37,99,235,0.45);
+        }
+        .btn-hero-secondary {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 16px 30px; background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px; color: var(--text); font-size: 16px;
+            font-weight: 600; text-decoration: none; transition: all 0.3s;
+        }
+        .btn-hero-secondary:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Hero trust strip */
+        .hero-trust { display: flex; gap: 30px; align-items: center; flex-wrap: wrap; }
+        .trust-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); font-weight: 500; }
+        .trust-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+
+        /* Hero right - Dashboard Visual */
+        .hero-right { position: relative; }
+        .hero-dashboard {
+            background: var(--dark-2);
+            border: 1px solid var(--border);
+            border-radius: 20px; padding: 24px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(37,99,235,0.1);
+        }
+        .dash-header {
+            display: flex; justify-content: space-between;
+            align-items: center; margin-bottom: 20px;
+        }
+        .dash-title { font-weight: 700; font-size: 16px; }
+        .dash-badge {
+            padding: 5px 12px; background: rgba(16,185,129,0.1);
+            border: 1px solid rgba(16,185,129,0.2);
+            border-radius: 50px; font-size: 11px; font-weight: 700;
+            color: var(--green);
+        }
+
+        /* Progress rings */
+        .dash-progress-row {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 12px; margin-bottom: 20px;
+        }
+        .progress-box {
+            background: var(--dark-3); border-radius: 14px;
+            padding: 16px; text-align: center;
+        }
+        .progress-ring {
+            width: 70px; height: 70px; margin: 0 auto 10px;
+            position: relative;
+        }
+        .progress-ring svg { transform: rotate(-90deg); }
+        .progress-ring circle {
+            fill: none; stroke-width: 6; stroke-linecap: round;
+        }
+        .ring-bg { stroke: rgba(255,255,255,0.05); }
+        .ring-fill { stroke-dasharray: 188; stroke-dashoffset: 0; transition: 1.5s ease; }
+        .progress-label { font-size: 18px; font-weight: 800; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        .progress-name { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+
+        /* Streak */
+        .dash-streak {
+            background: var(--dark-3); border-radius: 14px;
+            padding: 16px; margin-bottom: 16px;
+            display: flex; align-items: center; gap: 15px;
+        }
+        .streak-icon { font-size: 32px; }
+        .streak-info .streak-num { font-size: 26px; font-weight: 900; color: var(--yellow); }
+        .streak-info .streak-label { font-size: 12px; color: var(--text-muted); }
+
+        /* Recent activity */
+        .dash-activity { display: flex; flex-direction: column; gap: 10px; }
+        .activity-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px; background: var(--dark-3); border-radius: 12px;
+        }
+        .activity-icon {
+            width: 36px; height: 36px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; font-size: 16px;
+            flex-shrink: 0;
+        }
+        .activity-text { flex: 1; }
+        .activity-text .a-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+        .activity-text .a-sub { font-size: 11px; color: var(--text-muted); }
+        .activity-score {
+            font-size: 14px; font-weight: 800;
+            padding: 4px 10px; border-radius: 8px;
+        }
+
+        /* Floating cards */
+        .float-card {
+            position: absolute;
+            background: var(--dark-2);
+            border: 1px solid var(--border);
+            border-radius: 16px; padding: 14px 18px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            animation: floatAnim 4s ease-in-out infinite;
+        }
+        @keyframes floatAnim {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-1 { top: -30px; left: -50px; animation-delay: 0s; }
+        .float-2 { bottom: -20px; right: -40px; animation-delay: 2s; }
+        .float-card .fc-label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+        .float-card .fc-value { font-size: 20px; font-weight: 800; }
+        .float-card .fc-change { font-size: 12px; color: var(--green); font-weight: 600; }
+
+        /* =========================================
+           GLOBAL SECTION STYLES
+        ========================================= */
+        .section-wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+
+        .section-tag {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 6px 16px; border-radius: 50px;
+            background: rgba(37,99,235,0.08);
+            border: 1px solid rgba(37,99,235,0.15);
+            font-size: 12px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 2px;
+            color: var(--blue-light); margin-bottom: 16px;
+        }
+        .section-tag .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+
+        .s-h2 {
+            font-size: 48px; font-weight: 800; line-height: 1.1;
+            letter-spacing: -1.5px; margin-bottom: 14px;
+        }
+        .s-h2 .grad {
+            background: var(--grad-main);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .s-sub {
+            font-size: 17px; color: var(--text-muted);
+            line-height: 1.7; max-width: 540px;
+        }
+        .s-sub.center { margin: 0 auto; text-align: center; }
+        .section-header.center { text-align: center; }
+
+        /* =========================================
+           NUMBERS STRIP
+        ========================================= */
+        .numbers-strip { padding: 80px 0; }
+        .numbers-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 2px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 20px; overflow: hidden;
+        }
+        .number-item {
+            background: var(--dark-2); padding: 40px 30px;
+            text-align: center; transition: background 0.3s;
+        }
+        .number-item:hover { background: var(--dark-3); }
+        .number-item .num {
+            font-size: 52px; font-weight: 900;
+            background: var(--grad-main);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            line-height: 1; margin-bottom: 8px;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .number-item .num-label { font-size: 14px; color: var(--text-muted); font-weight: 500; }
+        .number-item .num-sub { font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+
+        /* =========================================
+           COURSES
+        ========================================= */
+        .courses-section { padding: 100px 0; }
+        .courses-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 20px; margin-top: 50px;
+        }
+        .course-card {
+            background: var(--dark-2);
+            border: 1px solid var(--border);
+            border-radius: 20px; overflow: hidden;
+            transition: all 0.4s; text-decoration: none; color: var(--text);
+            display: flex; flex-direction: column;
+        }
+        .course-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(37,99,235,0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(37,99,235,0.1);
+        }
+        .course-img { position: relative; height: 200px; overflow: hidden; }
+        .course-img img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .course-card:hover .course-img img { transform: scale(1.06); }
+        .course-img-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(0deg, rgba(13,15,26,0.8), transparent 60%);
+        }
+        .course-chip {
+            position: absolute; top: 14px; left: 14px;
+            padding: 5px 12px; border-radius: 8px;
+            font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .chip-blue { background: rgba(37,99,235,0.85); color: white; }
+        .chip-green { background: rgba(16,185,129,0.85); color: white; }
+        .chip-purple { background: rgba(139,92,246,0.85); color: white; }
+        .chip-cyan { background: rgba(6,182,212,0.85); color: white; }
+        .chip-yellow { background: rgba(245,158,11,0.85); color: white; }
+        .chip-red { background: rgba(239,68,68,0.85); color: white; }
+
+        .course-rating-badge {
+            position: absolute; top: 14px; right: 14px;
+            padding: 5px 12px; background: rgba(13,15,26,0.8);
+            backdrop-filter: blur(10px); border-radius: 8px;
+            font-size: 12px; font-weight: 700; color: var(--yellow);
+        }
+
+        .course-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+        .course-meta {
+            display: flex; gap: 12px; margin-bottom: 12px;
+            font-size: 12px; color: var(--text-muted); font-weight: 500;
+        }
+        .course-meta span { display: flex; align-items: center; gap: 4px; }
+        .course-title { font-size: 19px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+        .course-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px; flex: 1; }
+
+        .course-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+        .tag-pill {
+            padding: 4px 10px; border-radius: 6px;
+            background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+            font-size: 11px; font-weight: 600; color: var(--text-muted);
+        }
+
+        .course-footer {
+            display: flex; justify-content: space-between;
+            align-items: center; padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+        .course-price .current {
+            font-size: 24px; font-weight: 800;
+            background: var(--grad-main);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .course-price .old {
+            font-size: 13px; color: var(--text-dim);
+            text-decoration: line-through; margin-left: 6px;
+        }
+        .btn-course {
+            padding: 10px 22px; background: rgba(37,99,235,0.1);
+            border: 1px solid rgba(37,99,235,0.2);
+            border-radius: 10px; color: var(--blue-light);
+            font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.3s;
+        }
+        .btn-course:hover { background: var(--blue); color: white; border-color: var(--blue); }
+
+        /* =========================================
+           FEATURES / HOW IT WORKS
+        ========================================= */
+        .how-section { padding: 100px 0; background: var(--dark-2); }
+        .how-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 80px; align-items: center; margin-top: 60px;
+        }
+
+        .how-steps { display: flex; flex-direction: column; gap: 0; }
+        .how-step {
+            display: flex; gap: 20px; padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s; cursor: pointer;
+        }
+        .how-step:last-child { border-bottom: none; }
+        .how-step.active { background: none; }
+        .step-num {
+            width: 48px; height: 48px; border-radius: 14px;
+            background: var(--dark-3); border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px; font-weight: 700; color: var(--text-muted);
+            flex-shrink: 0; transition: all 0.3s;
+        }
+        .how-step.active .step-num {
+            background: var(--grad-main); color: white;
+            border-color: transparent; box-shadow: 0 4px 20px rgba(37,99,235,0.3);
+        }
+        .step-content h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+        .step-content p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+        .how-visual {
+            background: var(--dark-3); border: 1px solid var(--border);
+            border-radius: 24px; overflow: hidden; position: relative;
+        }
+        .how-visual img { width: 100%; height: 400px; object-fit: cover; }
+        .how-visual-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(37,99,235,0.3), rgba(6,182,212,0.1));
+        }
+        .how-visual-stats {
+            position: absolute; bottom: 20px; left: 20px; right: 20px;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .vs-box {
+            background: rgba(13,15,26,0.85); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px; padding: 16px;
+        }
+        .vs-box .vs-val { font-size: 26px; font-weight: 800; color: var(--blue-light); }
+        .vs-box .vs-label { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+        /* =========================================
+           FEATURES GRID
+        ========================================= */
+        .features-section { padding: 100px 0; }
+        .features-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 16px; margin-top: 50px;
+        }
+        .feature-card {
+            background: var(--dark-2); border: 1px solid var(--border);
+            border-radius: 20px; padding: 30px 24px;
+            transition: all 0.4s;
+        }
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(37,99,235,0.25);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        .feat-icon-box {
+            width: 52px; height: 52px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; margin-bottom: 18px;
+        }
+        .fi-blue { background: rgba(37,99,235,0.12); }
+        .fi-cyan { background: rgba(6,182,212,0.12); }
+        .fi-green { background: rgba(16,185,129,0.12); }
+        .fi-purple { background: rgba(139,92,246,0.12); }
+        .fi-yellow { background: rgba(245,158,11,0.12); }
+        .fi-red { background: rgba(239,68,68,0.12); }
+
+        .feature-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+        .feature-card p { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+        /* =========================================
+           TESTIMONIALS
+        ========================================= */
+        .testimonials-section { padding: 100px 0; background: var(--dark-2); }
+        .testi-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 20px; margin-top: 50px;
+        }
+        .testi-card {
+            background: var(--dark-3); border: 1px solid var(--border);
+            border-radius: 20px; padding: 30px;
+            transition: all 0.4s;
+        }
+        .testi-card:hover {
+            border-color: rgba(37,99,235,0.25);
+            transform: translateY(-5px);
+        }
+        .testi-card.featured { background: var(--dark-4); border-color: rgba(37,99,235,0.25); }
+        .testi-top {
+            display: flex; justify-content: space-between;
+            align-items: flex-start; margin-bottom: 18px;
+        }
+        .testi-stars { color: var(--yellow); font-size: 15px; letter-spacing: 2px; }
+        .testi-university {
+            padding: 4px 10px; border-radius: 8px;
+            background: rgba(37,99,235,0.1); border: 1px solid rgba(37,99,235,0.15);
+            font-size: 11px; font-weight: 700; color: var(--blue-light);
+        }
+        .testi-text { font-size: 14px; color: var(--text-muted); line-height: 1.75; margin-bottom: 22px; font-style: italic; }
+        .testi-text::before { content: '"'; font-size: 32px; color: var(--blue); line-height: 0; vertical-align: -12px; margin-right: 4px; }
+        .testi-author { display: flex; align-items: center; gap: 12px; }
+        .testi-avatar { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; border: 2px solid rgba(37,99,235,0.3); }
+        .testi-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .testi-name { font-size: 15px; font-weight: 700; }
+        .testi-tag { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+        /* =========================================
+           CTA BANNER
+        ========================================= */
+        .cta-section { padding: 80px 0; }
+        .cta-card {
+            background: var(--dark-2); border: 1px solid var(--border);
+            border-radius: 28px; overflow: hidden; position: relative;
+            padding: 80px 60px; text-align: center;
+        }
+        .cta-glow-1 {
+            position: absolute; top: -100px; left: -100px;
+            width: 400px; height: 400px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(37,99,235,0.15), transparent);
+        }
+        .cta-glow-2 {
+            position: absolute; bottom: -100px; right: -100px;
+            width: 400px; height: 400px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(6,182,212,0.1), transparent);
+        }
+        .cta-card-content { position: relative; z-index: 2; }
+        .cta-card h2 {
+            font-size: 52px; font-weight: 900; margin-bottom: 16px;
+            letter-spacing: -1.5px; line-height: 1.1;
+        }
+        .cta-card p {
+            font-size: 18px; color: var(--text-muted);
+            margin-bottom: 36px; max-width: 500px; margin-left: auto; margin-right: auto;
+        }
+        .cta-btns { display: flex; gap: 14px; justify-content: center; }
+        .cta-note { margin-top: 20px; font-size: 13px; color: var(--text-dim); }
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+        footer {
+            background: var(--dark-2);
+            border-top: 1px solid var(--border);
+            padding: 70px 0 30px;
+        }
+        .footer-grid {
+            display: grid; grid-template-columns: 2.5fr 1fr 1fr 1.2fr;
+            gap: 50px; margin-bottom: 50px;
+        }
+        .footer-brand p {
+            color: var(--text-muted); font-size: 14px;
+            line-height: 1.7; margin-top: 16px; max-width: 280px;
+        }
+        .footer-socials { display: flex; gap: 10px; margin-top: 20px; }
+        .f-social {
+            width: 38px; height: 38px; border-radius: 10px;
+            background: var(--dark-3); border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px; text-decoration: none; transition: all 0.3s;
+        }
+        .f-social:hover { background: rgba(37,99,235,0.2); border-color: rgba(37,99,235,0.3); }
+
+        .footer-col h5 {
+            font-size: 13px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1.5px; color: var(--text); margin-bottom: 20px;
+        }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a {
+            color: var(--text-muted); text-decoration: none;
+            font-size: 14px; transition: color 0.3s;
+        }
+        .footer-col a:hover { color: var(--blue-light); }
+
+        .footer-newsletter p { color: var(--text-muted); font-size: 13px; margin-bottom: 14px; line-height: 1.5; }
+        .newsletter-input-wrap { display: flex; gap: 8px; }
+        .newsletter-input-wrap input {
+            flex: 1; padding: 12px 16px; background: var(--dark-3);
+            border: 1px solid var(--border); border-radius: 10px;
+            color: var(--text); font-size: 13px; outline: none; transition: 0.3s;
+        }
+        .newsletter-input-wrap input:focus { border-color: rgba(37,99,235,0.4); }
+        .newsletter-input-wrap button {
+            padding: 12px 20px; background: var(--grad-main);
+            border: none; border-radius: 10px; color: white;
+            font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.3s;
+        }
+        .newsletter-input-wrap button:hover { opacity: 0.85; }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border); padding-top: 25px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .footer-bottom p { font-size: 13px; color: var(--text-dim); }
+        .footer-bottom-links { display: flex; gap: 20px; }
+        .footer-bottom-links a { color: var(--text-dim); font-size: 13px; text-decoration: none; transition: 0.3s; }
+        .footer-bottom-links a:hover { color: var(--text-muted); }
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+        @media (max-width: 1100px) {
+            .hero-content { grid-template-columns: 1fr; gap: 50px; }
+            .hero-h1 { font-size: 52px; }
+            .hero-right { display: none; }
+            .how-grid { grid-template-columns: 1fr; }
+            .how-visual { display: none; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: rgba(13,15,26,0.98); flex-direction: column; padding: 15px; gap: 5px; border-bottom: 1px solid var(--border); }
+            .nav-links.active { display: flex; }
+            .nav-cta { display: none; }
+            .mobile-toggle { display: flex; }
+            .hero-h1 { font-size: 38px; }
+            .s-h2 { font-size: 32px; }
+            .courses-grid { grid-template-columns: 1fr; }
+            .testi-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+            .numbers-grid { grid-template-columns: 1fr 1fr; }
+            .cta-card { padding: 40px 25px; }
+            .cta-card h2 { font-size: 34px; }
+            .cta-btns { flex-direction: column; align-items: center; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+            .hero-btns { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+    <div class="nav-wrap">
+        <a href="index.html" class="logo-wrap">
+            <div class="logo-mark">N</div>
+            <div>
+                <div class="logo-name">NUSTO<span>LOGY</span></div>
+                <span class="logo-tagline">Entry Test Prep</span>
+            </div>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="#">Practice Tests</a></li>
+            <li><a href="#">Study Material</a></li>
+            <li><a href="#">Results</a></li>
+            <li><a href="#">About</a></li>
+        </ul>
+
+        <div class="nav-cta">
+            <a href="#" class="btn-ghost-nav">Login</a>
+            <a href="courses.html" class="btn-nav-primary">Start Free →</a>
+        </div>
+        <div class="mobile-toggle" onclick="toggleMobile()">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+    <div class="hero-glow-3"></div>
+
+    <div class="hero-content">
+        <!-- Left -->
+        <div class="hero-left">
+            <div class="hero-announce">
+                <span class="announce-badge">🎯 New</span>
+                <span class="announce-text">NET-3 2025 Course Now Live</span>
+            </div>
+            <h1 class="hero-h1">
+                <span class="line-plain">Crack NUST,</span>
+                <span class="line-grad">FAST-NU,</span>
+                <span class="line-stroke">GIKI & More</span>
+            </h1>
+            <p class="hero-desc">
+                Pakistan's most trusted entry test prep platform. Smart practice tests, expert video lectures, and AI-powered progress tracking to get you into your dream university.
+            </p>
+            <div class="hero-btns">
+                <a href="courses.html" class="btn-hero-primary">
+                    🚀 Explore Courses
+                </a>
+                <a href="#" class="btn-hero-secondary">
+                    ▶ Watch Demo
+                </a>
+            </div>
+            <div class="hero-trust">
+                <div class="trust-item"><span class="trust-dot"></span>50,000+ Students</div>
+                <div class="trust-item"><span class="trust-dot"></span>Free Trial Available</div>
+                <div class="trust-item"><span class="trust-dot"></span>Expert Instructors</div>
+            </div>
+        </div>
+
+        <!-- Right: Dashboard Visual -->
+        <div class="hero-right">
+            <div class="float-card float-1">
+                <div class="fc-label">Today's Score</div>
+                <div class="fc-value" style="color: var(--green);">87/100</div>
+                <div class="fc-change">↑ +12 from yesterday</div>
+            </div>
+            <div class="hero-dashboard">
+                <div class="dash-header">
+                    <span class="dash-title">My Progress — NET-3</span>
+                    <span class="dash-badge">● Active</span>
+                </div>
+                <div class="dash-progress-row">
+                    <!-- Physics -->
+                    <div class="progress-box">
+                        <div class="progress-ring">
+                            <svg width="70" height="70" viewBox="0 0 70 70">
+                                <circle class="ring-bg" cx="35" cy="35" r="30"/>
+                                <circle class="ring-fill" cx="35" cy="35" r="30" stroke="#2563EB" stroke-dashoffset="38"/>
+                            </svg>
+                            <span class="progress-label" style="font-size:14px;font-weight:800;">80%</span>
+                        </div>
+                        <div class="progress-name">Physics</div>
+                    </div>
+                    <!-- Maths -->
+                    <div class="progress-box">
+                        <div class="progress-ring">
+                            <svg width="70" height="70" viewBox="0 0 70 70">
+                                <circle class="ring-bg" cx="35" cy="35" r="30"/>
+                                <circle class="ring-fill" cx="35" cy="35" r="30" stroke="#06B6D4" stroke-dashoffset="65"/>
+                            </svg>
+                            <span class="progress-label" style="font-size:14px;font-weight:800;">65%</span>
+                        </div>
+                        <div class="progress-name">Maths</div>
+                    </div>
+                    <!-- English -->
+                    <div class="progress-box">
+                        <div class="progress-ring">
+                            <svg width="70" height="70" viewBox="0 0 70 70">
+                                <circle class="ring-bg" cx="35" cy="35" r="30"/>
+                                <circle class="ring-fill" cx="35" cy="35" r="30" stroke="#10B981" stroke-dashoffset="19"/>
+                            </svg>
+                            <span class="progress-label" style="font-size:14px;font-weight:800;">90%</span>
+                        </div>
+                        <div class="progress-name">English</div>
+                    </div>
+                </div>
+                <div class="dash-streak">
+                    <div class="streak-icon">🔥</div>
+                    <div class="streak-info">
+                        <div class="streak-num">14 Days</div>
+                        <div class="streak-label">Study Streak — Keep it up!</div>
+                    </div>
+                </div>
+                <div class="dash-activity">
+                    <div class="activity-item">
+                        <div class="activity-icon fi-blue">📐</div>
+                        <div class="activity-text">
+                            <div class="a-title">Calculus — Chapter 7</div>
+                            <div class="a-sub">30 Questions · 28 min</div>
+                        </div>
+                        <div class="activity-score" style="background:rgba(16,185,129,0.1);color:var(--green);">87%</div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon fi-cyan">⚛️</div>
+                        <div class="activity-text">
+                            <div class="a-title">Physics — Electromagnetism</div>
+                            <div class="a-sub">25 Questions · 22 min</div>
+                        </div>
+                        <div class="activity-score" style="background:rgba(245,158,11,0.1);color:var(--yellow);">72%</div>
+                    </div>
+                </div>
+            </div>
+            <div class="float-card float-2">
+                <div class="fc-label">NUST Rank Estimate</div>
+                <div class="fc-value" style="color:var(--blue-light);">Top 5%</div>
+                <div class="fc-change">↑ Improving fast</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== NUMBERS ===== -->
+<section class="numbers-strip">
+    <div class="section-wrap">
+        <div class="numbers-grid">
+            <div class="number-item">
+                <div class="num">50K+</div>
+                <div class="num-label">Students Enrolled</div>
+                <div class="num-sub">Across Pakistan</div>
+            </div>
+            <div class="number-item">
+                <div class="num">92%</div>
+                <div class="num-label">Selection Rate</div>
+                <div class="num-sub">Our students get in</div>
+            </div>
+            <div class="number-item">
+                <div class="num">15K+</div>
+                <div class="num-label">Practice Questions</div>
+                <div class="num-sub">With full solutions</div>
+            </div>
+            <div class="number-item">
+                <div class="num">200+</div>
+                <div class="num-label">Video Lectures</div>
+                <div class="num-sub">By top educators</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== COURSES ===== -->
+<section class="courses-section">
+    <div class="section-wrap">
+        <div class="section-header center">
+            <div class="section-tag"><span class="dot"></span> Our Programs</div>
+            <h2 class="s-h2">Courses for <span class="grad">Every Test</span></h2>
+            <p class="s-sub center">Targeted prep for NUST, FAST, GIKI, NED, UET and more — built around real past papers.</p>
+        </div>
+        <div class="courses-grid">
+            <a href="course-detail.html" class="course-card">
+                <div class="course-img">
+                    <img src="https://images.unsplash.com/photo-1596496050827-8299e0220de1?w=600&h=300&fit=crop" alt="NUST">
+                    <div class="course-img-overlay"></div>
+                    <span class="course-chip chip-blue">NUST NET</span>
+                    <span class="course-rating-badge">⭐ 4.9</span>
+                </div>
+                <div class="course-body">
+                    <div class="course-meta">
+                        <span>📹 120 Lectures</span>
+                        <span>📝 5000+ MCQs</span>
+                        <span>⏱ 3 Months</span>
+                    </div>
+                    <div class="course-title">NUST NET Complete Crash Course</div>
+                    <div class="course-desc">Full preparation for NUST Entry Test (NET-3). Covers Physics, Maths, English, Chemistry and Intelligence with real past papers.</div>
+                    <div class="course-tags">
+                        <span class="tag-pill">Physics</span>
+                        <span class="tag-pill">Maths</span>
+                        <span class="tag-pill">English</span>
+                        <span class="tag-pill">Chemistry</span>
+                        <span class="tag-pill">IQ</span>
+                    </div>
+                    <div class="course-footer">
+                        <div class="course-price">
+                            <span class="current">PKR 4,999</span>
+                            <span class="old">PKR 9,999</span>
+                        </div>
+                        <button class="btn-course">Enroll Now →</button>
+                    </div>
+                </div>
+            </a>
+
+            <a href="course-detail.html" class="course-card">
+                <div class="course-img">
+                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b6f4f?w=600&h=300&fit=crop" alt="FAST">
+                    <div class="course-img-overlay"></div>
+                    <span class="course-chip chip-purple">FAST NU</span>
+                    <span class="course-rating-badge">⭐ 4.8</span>
+                </div>
+                <div class="course-body">
+                    <div class="course-meta">
+                        <span>📹 90 Lectures</span>
+                        <span>📝 3500+ MCQs</span>
+                        <span>⏱ 2 Months</span>
+                    </div>
+                    <div class="course-title">FAST-NU Entry Test Prep 2025</div>
+                    <div class="course-desc">Ace the FAST Entry Test with focused Maths, English Verbal, Non-Verbal Reasoning and Computer Science preparation.</div>
+                    <div class="course-tags">
+                        <span class="tag-pill">Maths</span>
+                        <span class="tag-pill">Verbal</span>
+                        <span class="tag-pill">Non-Verbal</span>
+                        <span class="tag-pill">CS Basics</span>
+                    </div>
+                    <div class="course-footer">
+                        <div class="course-price">
+                            <span class="current">PKR 3,999</span>
+                            <span class="old">PKR 7,999</span>
+                        </div>
+                        <button class="btn-course">Enroll Now →</button>
+                    </div>
+                </div>
+            </a>
+
+            <a href="course-detail.html" class="course-card">
+                <div class="course-img">
+                    <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?w=600&h=300&fit=crop" alt="GIKI">
+                    <div class="course-img-overlay"></div>
+                    <span class="course-chip chip-green">GIKI</span>
+                    <span class="course-rating-badge">⭐ 4.7</span>
+                </div>
+                <div class="course-body">
+                    <div class="course-meta">
+                        <span>📹 80 Lectures</span>
+                        <span>📝 2800+ MCQs</span>
+                        <span>⏱ 2 Months</span>
+                    </div>
+                    <div class="course-title">GIKI Entry Test Master Class</div>
+                    <div class="course-desc">Comprehensive preparation for GIKI test covering Physics, Maths and English with past papers analysis and timed mock tests.</div>
+                    <div class="course-tags">
+                        <span class="tag-pill">Physics</span>
+                        <span class="tag-pill">Maths</span>
+                        <span class="tag-pill">English</span>
+                        <span class="tag-pill">Past Papers</span>
+                    </div>
+                    <div class="course-footer">
+                        <div class="course-price">
+                            <span class="current">PKR 3,499</span>
+                            <span class="old">PKR 6,999</span>
+                        </div>
+                        <button class="btn-course">Enroll Now →</button>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="how-section">
+    <div class="section-wrap">
+        <div class="section-header">
+            <div class="section-tag"><span class="dot"></span> Process</div>
+            <h2 class="s-h2">How <span class="grad">NUSTOLOGY</span><br>Works</h2>
+            <p class="s-sub">From enrollment to admission — a clear, proven path to success.</p>
+        </div>
+        <div class="how-grid">
+            <div class="how-steps">
+                <div class="how-step active">
+                    <div class="step-num">01</div>
+                    <div class="step-content">
+                        <h3>Choose Your Course</h3>
+                        <p>Pick your target university and course. Get instant access to all video lectures, notes and practice tests.</p>
+                    </div>
+                </div>
+                <div class="how-step">
+                    <div class="step-num">02</div>
+                    <div class="step-content">
+                        <h3>Learn with Expert Lectures</h3>
+                        <p>Watch structured video lessons by top Pakistan educators who know exactly what each test demands.</p>
+                    </div>
+                </div>
+                <div class="how-step">
+                    <div class="step-num">03</div>
+                    <div class="step-content">
+                        <h3>Practice with Real MCQs</h3>
+                        <p>Drill thousands of real past paper questions. Get instant explanations and track your weak areas.</p>
+                    </div>
+                </div>
+                <div class="how-step">
+                    <div class="step-num">04</div>
+                    <div class="step-content">
+                        <h3>Take Full Mock Tests</h3>
+                        <p>Simulate the real exam experience with timed mock tests. Get your rank estimate among all NUSTOLOGY users.</p>
+                    </div>
+                </div>
+                <div class="how-step">
+                    <div class="step-num">05</div>
+                    <div class="step-content">
+                        <h3>Get Admitted 🎓</h3>
+                        <p>Walk into test day with confidence. Our students consistently outperform the national average by 35%.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="how-visual">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=400&fit=crop" alt="Students">
+                <div class="how-visual-overlay"></div>
+                <div class="how-visual-stats">
+                    <div class="vs-box">
+                        <div class="vs-val">92%</div>
+                        <div class="vs-label">Pass Rate</div>
+                    </div>
+                    <div class="vs-box">
+                        <div class="vs-val">Top 3%</div>
+                        <div class="vs-label">Average Rank</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="features-section">
+    <div class="section-wrap">
+        <div class="section-header center">
+            <div class="section-tag"><span class="dot"></span> Platform Features</div>
+            <h2 class="s-h2">Everything You Need to <span class="grad">Succeed</span></h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feat-icon-box fi-blue">📹</div>
+                <h3>HD Video Lectures</h3>
+                <p>200+ expert-recorded lessons covering every topic in the syllabus. Watch anytime, anywhere, at your own pace.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feat-icon-box fi-cyan">🧠</div>
+                <h3>AI-Powered Practice</h3>
+                <p>Our smart system identifies your weak areas and automatically assigns targeted practice questions to fix them.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feat-icon-box fi-green">📊</div>
+                <h3>Progress Analytics</h3>
+                <p>Detailed dashboards show your score trends, time per question, and rank estimate vs 50,000 other students.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feat-icon-box fi-purple">🎯</div>
+                <h3>Real Past Papers</h3>
+                <p>15,000+ authentic MCQs from real past papers of NUST, FAST, GIKI, NED and UET with full explanations.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feat-icon-box fi-yellow">⏱</div>
+                <h3>Timed Mock Tests</h3>
+                <p>Full-length, exam-simulated mock tests with the exact time limits and question format of your target university.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feat-icon-box fi-red">💬</div>
+                <h3>24/7 Doubt Support</h3>
+                <p>Ask any question in our community forum. Expert instructors and top students respond within hours.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feat-icon-box fi-blue">📱</div>
+                <h3>Mobile App</h3>
+                <p>Study on the go with our iOS and Android app. Download lectures for offline access and practice in 5-minute bursts.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feat-icon-box fi-green">📄</div>
+                <h3>PDF Study Notes</h3>
+                <p>Concise, exam-focused notes for every chapter. Highlighted formulas, key concepts and quick revision checklists.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials-section">
+    <div class="section-wrap">
+        <div class="section-header center">
+            <div class="section-tag"><span class="dot"></span> Success Stories</div>
+            <h2 class="s-h2">Students Who <span class="grad">Made It</span></h2>
+            <p class="s-sub center">Real students. Real results. Real universities.</p>
+        </div>
+        <div class="testi-grid">
+            <div class="testi-card featured">
+                <div class="testi-top">
+                    <div class="testi-stars">★★★★★</div>
+                    <div class="testi-university">NUST — CS</div>
+                </div>
+                <p class="testi-text">I scored 174/200 in NET-3 after 3 months on NUSTOLOGY. The mock tests were almost identical to the real thing. The AI practice literally told me exactly which chapters to focus on. Best investment I made.</p>
+                <div class="testi-author">
+                    <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face" alt=""></div>
+                    <div>
+                        <div class="testi-name">Ali Hassan</div>
+                        <div class="testi-tag">NET-3 Score: 174/200 · Islamabad</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card">
+                <div class="testi-top">
+                    <div class="testi-stars">★★★★★</div>
+                    <div class="testi-university">FAST-NU — SE</div>
+                </div>
+                <p class="testi-text">Failed FAST once before NUSTOLOGY. Came back, used the platform for 6 weeks, and got 87 percentile. The verbal reasoning and analytical sections are covered so well here. Absolutely life-changing.</p>
+                <div class="testi-author">
+                    <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face" alt=""></div>
+                    <div>
+                        <div class="testi-name">Sana Raza</div>
+                        <div class="testi-tag">FAST Score: 87th %ile · Karachi</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card">
+                <div class="testi-top">
+                    <div class="testi-stars">★★★★★</div>
+                    <div class="testi-university">GIKI — EE</div>
+                </div>
+                <p class="testi-text">The Physics and Maths content on NUSTOLOGY is insane. Better than any tuition academy I attended. Did 4000 MCQs in 2 months. Got into GIKI EE on first attempt. Would 100% recommend.</p>
+                <div class="testi-author">
+                    <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt=""></div>
+                    <div>
+                        <div class="testi-name">Hamza Tariq</div>
+                        <div class="testi-tag">GIKI — First Attempt · Lahore</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section">
+    <div class="section-wrap">
+        <div class="cta-card">
+            <div class="cta-glow-1"></div>
+            <div class="cta-glow-2"></div>
+            <div class="cta-card-content">
+                <h2>Your Dream University<br><span style="background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Starts Here</span></h2>
+                <p>Join 50,000+ students already preparing with NUSTOLOGY. Start free today — no credit card required.</p>
+                <div class="cta-btns">
+                    <a href="courses.html" class="btn-hero-primary">🚀 Start Free Today</a>
+                    <a href="#" class="btn-hero-secondary">View All Courses</a>
+                </div>
+                <p class="cta-note">✓ Free 7-day trial &nbsp;·&nbsp; ✓ Cancel anytime &nbsp;·&nbsp; ✓ Instant access</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="section-wrap">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo-wrap" style="margin-bottom:0;">
+                    <div class="logo-mark">N</div>
+                    <div>
+                        <div class="logo-name">NUSTO<span>LOGY</span></div>
+                        <span class="logo-tagline">Entry Test Prep</span>
+                    </div>
+                </a>
+                <p>Pakistan's #1 platform for university entry test preparation. We help students crack NUST, FAST, GIKI and more.</p>
+                <div class="footer-socials">
+                    <a href="#" class="f-social">📘</a>
+                    <a href="#" class="f-social">📸</a>
+                    <a href="#" class="f-social">▶️</a>
+                    <a href="#" class="f-social">🐦</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h5>Courses</h5>
+                <ul>
+                    <li><a href="#">NUST NET</a></li>
+                    <li><a href="#">FAST-NU</a></li>
+                    <li><a href="#">GIKI</a></li>
+                    <li><a href="#">NED University</a></li>
+                    <li><a href="#">UET Lahore</a></li>
+                    <li><a href="#">IBA Karachi</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Platform</h5>
+                <ul>
+                    <li><a href="#">Practice Tests</a></li>
+                    <li><a href="#">Past Papers</a></li>
+                    <li><a href="#">Video Lectures</a></li>
+                    <li><a href="#">Study Notes</a></li>
+                    <li><a href="#">Mobile App</a></li>
+                    <li><a href="#">Results</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h5>Stay Updated</h5>
+                <p>Get exam dates, new courses, and free study material straight to your inbox.</p>
+                <div class="newsletter-input-wrap">
+                    <input type="email" placeholder="Your email address">
+                    <button onclick="alert('Subscribed!')">→</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 NUSTOLOGY. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Refund Policy</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    window.addEventListener('scroll', () => {
+        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+    });
+    function toggleMobile() {
+        document.getElementById('navLinks').classList.toggle('active');
+    }
+    // Step hover
+    document.querySelectorAll('.how-step').forEach(s => {
+        s.addEventListener('click', function() {
+            document.querySelectorAll('.how-step').forEach(x => x.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+</script>
+</body>
+</html>
